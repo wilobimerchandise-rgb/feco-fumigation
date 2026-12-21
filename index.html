@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FECO Fumigation & Cleaning Services - Invoice</title>
+<title>FECO Invoice</title>
 
 <style>
 * {
@@ -20,93 +20,91 @@ body {
 }
 
 .invoice {
+    width: 100%;
     max-width: 850px;
     margin: auto;
-    background: #fff;
-    padding: 28px 35px;
-    box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    padding: 25px 32px;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
 }
 
-/* COMPANY LETTERHEAD */
+/* LETTERHEAD */
 
 .header {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
+    padding-bottom: 10px;
     border-bottom: 3px solid #176b3a;
-    padding-bottom: 12px;
 }
 
 .logo {
-    width: 105px;
-    height: 90px;
+    width: 100px;
+    height: 85px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: none;
+
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
 }
 
 .logo img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border: none;
+
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
 }
 
 .logo-placeholder {
-    font-size: 12px;
-    color: #999;
-    text-align: center;
+    color: #aaa;
+    font-size: 11px;
+    border: none !important;
 }
 
 .company {
     flex: 1;
+    min-width: 0;
 }
 
 .company h1 {
     margin: 0;
-    color: #176b3a;
     font-size: 27px;
+    color: #176b3a;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .company h3 {
-    margin: 3px 0 5px;
-    font-size: 15px;
+    margin: 3px 0 4px;
+    font-size: 14px;
     color: #333;
 }
 
-.company p {
-    margin: 3px 0;
-    font-size: 11px;
+.company .services {
+    font-size: 10px;
+    margin: 0 0 6px;
 }
 
-/* GENERAL INPUTS */
-
-input, textarea {
-    font-family: inherit;
-    color: #222;
-    font-size: 12px;
+.contact-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 14px;
+    font-size: 10px;
+    line-height: 1.5;
 }
 
-.field {
-    border: none;
-    border-bottom: 1px dotted #bbb;
-    padding: 3px;
-    outline: none;
-    background: transparent;
-}
-
-.field:focus {
-    border-bottom: 1px solid #176b3a;
-}
-
-.company input {
-    width: 230px;
-    max-width: 100%;
+.contact-line span {
+    white-space: nowrap;
 }
 
 /* INVOICE TITLE */
@@ -115,20 +113,20 @@ input, textarea {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 16px 0;
+    margin: 13px 0;
 }
 
 .invoice-title h2 {
-    color: #176b3a;
-    font-size: 27px;
     margin: 0;
+    font-size: 26px;
+    color: #176b3a;
     letter-spacing: 1px;
 }
 
 .invoice-info {
     text-align: right;
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 11px;
+    line-height: 1.9;
 }
 
 .invoice-info input {
@@ -136,20 +134,37 @@ input, textarea {
     text-align: right;
 }
 
-/* CUSTOMER DETAILS */
+/* INPUTS */
+
+.field {
+    border: none;
+    border-bottom: 1px dotted #bbb;
+    background: transparent;
+    padding: 3px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #222;
+    outline: none;
+}
+
+.field:focus {
+    border-bottom: 1px solid #176b3a;
+}
+
+/* CUSTOMER INFORMATION */
 
 .customer {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 25px;
-    margin-bottom: 15px;
+    margin: 13px 0 15px;
 }
 
 .section-title {
-    font-weight: bold;
     color: #176b3a;
     font-size: 12px;
-    margin-bottom: 6px;
+    font-weight: bold;
+    margin-bottom: 7px;
 }
 
 .customer input {
@@ -158,26 +173,26 @@ input, textarea {
     margin-bottom: 5px;
 }
 
-/* SERVICE TABLE */
+/* SERVICES TABLE */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 8px;
     table-layout: fixed;
+    margin-top: 8px;
 }
 
 th {
     background: #176b3a;
-    color: #fff;
-    padding: 9px 6px;
-    font-size: 11px;
+    color: white;
     text-align: left;
+    font-size: 11px;
+    padding: 9px 6px;
 }
 
 td {
-    border-bottom: 1px solid #ddd;
     padding: 5px;
+    border-bottom: 1px solid #ddd;
     font-size: 11px;
 }
 
@@ -186,8 +201,8 @@ td input {
     border: none;
     outline: none;
     background: transparent;
-    padding: 5px 2px;
     font-size: 11px;
+    padding: 5px 2px;
 }
 
 .amount {
@@ -196,38 +211,36 @@ td input {
     padding-right: 8px;
 }
 
+.add-btn {
+    background: #176b3a;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 3px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
 .remove-btn {
     background: #c0392b;
     color: white;
     border: none;
     padding: 5px 7px;
     cursor: pointer;
-    border-radius: 3px;
-}
-
-.add-btn {
-    background: #176b3a;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    margin-top: 8px;
-    cursor: pointer;
-    border-radius: 3px;
-    font-size: 11px;
 }
 
 /* TOTALS */
 
 .summary {
     width: 280px;
-    margin: 14px 0 15px auto;
+    margin: 12px 0 13px auto;
 }
 
 .summary div {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 5px;
+    padding: 6px;
     border-bottom: 1px solid #ddd;
     font-size: 12px;
 }
@@ -237,65 +250,49 @@ td input {
     text-align: right;
     border: none;
     border-bottom: 1px dotted #aaa;
-    padding: 3px;
     outline: none;
+    font-size: 12px;
 }
 
 .summary .total {
     background: #176b3a;
     color: white;
-    font-size: 16px;
     font-weight: bold;
-    padding: 11px 9px;
+    font-size: 16px;
+    padding: 10px;
 }
 
-/* PAYMENT AND TERMS */
+/* PAYMENT INFORMATION */
 
 .notes {
-    margin-top: 15px;
+    margin-top: 12px;
     font-size: 11px;
     line-height: 1.5;
 }
 
 .notes h4 {
     color: #176b3a;
-    margin: 10px 0 5px;
     font-size: 12px;
+    margin: 9px 0 5px;
 }
 
 .notes p {
-    margin: 5px 0;
+    margin: 4px 0;
 }
 
 .notes input {
-    width: 220px;
+    width: 230px;
     max-width: 75%;
 }
 
 .notes textarea {
     width: 100%;
     resize: none;
-    border: 1px solid #ddd;
-    padding: 7px;
+    padding: 5px;
+    font-family: inherit;
     font-size: 11px;
     line-height: 1.4;
-}
-
-/* SIGNATURES */
-
-.signature {
-    display: flex;
-    justify-content: space-between;
-    gap: 50px;
-    margin-top: 40px;
-}
-
-.signature div {
-    width: 45%;
-    border-top: 1px solid #333;
-    padding-top: 6px;
-    font-size: 10px;
-    text-align: center;
+    border: 1px solid #ddd;
 }
 
 /* FOOTER */
@@ -303,8 +300,8 @@ td input {
 .footer {
     text-align: center;
     border-top: 2px solid #176b3a;
-    margin-top: 17px;
-    padding-top: 9px;
+    margin-top: 13px;
+    padding-top: 8px;
     font-size: 10px;
     color: #555;
 }
@@ -315,10 +312,10 @@ td input {
 }
 
 .footer p {
-    margin: 4px 0;
+    margin: 3px 0;
 }
 
-/* BUTTONS */
+/* ACTION BUTTONS */
 
 .actions {
     max-width: 850px;
@@ -329,7 +326,7 @@ td input {
 }
 
 .actions button {
-    padding: 11px 17px;
+    padding: 11px 16px;
     border: none;
     color: white;
     background: #176b3a;
@@ -341,7 +338,7 @@ td input {
     background: #263746;
 }
 
-/* MOBILE */
+/* MOBILE DISPLAY */
 
 @media(max-width: 600px) {
     body {
@@ -349,7 +346,7 @@ td input {
     }
 
     .invoice {
-        padding: 15px 10px;
+        padding: 14px 10px;
     }
 
     .header {
@@ -362,15 +359,20 @@ td input {
     }
 
     .company h1 {
-        font-size: 19px;
+        font-size: 20px;
     }
 
     .company h3 {
         font-size: 10px;
     }
 
-    .company p {
+    .contact-line {
+        gap: 3px 8px;
         font-size: 9px;
+    }
+
+    .contact-line span {
+        white-space: normal;
     }
 
     .invoice-title h2 {
@@ -378,21 +380,16 @@ td input {
     }
 
     .customer {
-        grid-template-columns: 1fr 1fr;
         gap: 10px;
     }
 
-    th {
+    th, td {
+        padding: 4px 3px;
         font-size: 9px;
-        padding: 7px 3px;
-    }
-
-    td {
-        padding: 3px 2px;
     }
 
     td input {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .summary {
@@ -400,24 +397,25 @@ td input {
     }
 }
 
-/* A4 PRINT SETTINGS */
+/* PRINT SETTINGS */
 
 @media print {
 
     @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 7mm;
     }
 
     html, body {
+        width: 100%;
         margin: 0 !important;
         padding: 0 !important;
         background: white !important;
     }
 
     body {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
     .invoice {
@@ -425,8 +423,17 @@ td input {
         max-width: none;
         margin: 0;
         padding: 0;
-        box-shadow: none;
-        zoom: 0.88;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .logo,
+    .logo img,
+    .logo-placeholder {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
     }
 
     .actions,
@@ -439,27 +446,65 @@ td input {
     input, textarea {
         border: none !important;
         outline: none !important;
+        box-shadow: none !important;
         background: transparent !important;
         color: #222 !important;
-        box-shadow: none !important;
         -webkit-appearance: none;
         appearance: none;
     }
 
-    input::placeholder,
-    textarea::placeholder {
-        color: #777;
-        opacity: 1;
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        display: none !important;
     }
 
-    .signature,
-    .summary,
-    .footer,
     .header,
+    .invoice-title,
     .customer,
-    table {
+    table,
+    .summary,
+    .notes,
+    .footer {
         break-inside: avoid;
         page-break-inside: avoid;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .contact-line {
+        flex-wrap: nowrap;
+        gap: 12px;
+        font-size: 9px;
+    }
+
+    .contact-line span {
+        white-space: nowrap;
+    }
+
+    .company h1 {
+        font-size: 24px;
+    }
+
+    .company h3 {
+        font-size: 12px;
+    }
+
+    .invoice-title {
+        margin: 10px 0;
+    }
+
+    .customer {
+        margin: 9px 0 11px;
+    }
+
+    .notes {
+        margin-top: 9px;
+    }
+
+    .footer {
+        margin-top: 9px;
     }
 }
 </style>
@@ -469,14 +514,16 @@ td input {
 
 <div class="invoice">
 
-    <!-- COMPANY LETTERHEAD -->
+    <!-- FECO LETTERHEAD -->
 
     <div class="header">
 
         <div class="logo">
-            <img src="logo.png" alt="FECO Logo"
-                 onerror="this.style.display='none';
-                 this.parentElement.innerHTML='<span class=&quot;logo-placeholder&quot;>FECO LOGO</span>';">
+            <img
+                src="logo.png"
+                alt="FECO Logo"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'logo-placeholder\'>FECO LOGO</span>';"
+            >
         </div>
 
         <div class="company">
@@ -485,25 +532,32 @@ td input {
 
             <h3>FUMIGATION & CLEANING SERVICES</h3>
 
-            <p>Professional Fumigation | Pest Control | Cleaning Services</p>
-
-            <p>Address:
-                <input class="field" placeholder="Enter company address">
+            <p class="services">
+                Professional Fumigation | Pest Control | Cleaning Services
             </p>
 
-            <p>Phone:
-                <input class="field" placeholder="Enter phone number">
-            </p>
+            <div class="contact-line">
+                <span>
+                    <strong>Address:</strong>
+                    5 Aboto Alfa Street, Ilogbo, Ojo, Lagos
+                </span>
 
-            <p>Email:
-                <input class="field" placeholder="Enter email address">
-            </p>
+                <span>
+                    <strong>Phone:</strong>
+                    08038174291
+                </span>
+
+                <span>
+                    <strong>Email:</strong>
+                    fecofumigations@gmail.com
+                </span>
+            </div>
 
         </div>
 
     </div>
 
-    <!-- INVOICE INFORMATION -->
+    <!-- INVOICE DETAILS -->
 
     <div class="invoice-title">
 
@@ -530,7 +584,7 @@ td input {
 
     </div>
 
-    <!-- CUSTOMER INFORMATION -->
+    <!-- CUSTOMER DETAILS -->
 
     <div class="customer">
 
@@ -566,7 +620,9 @@ td input {
 
     <!-- SERVICE DESCRIPTION -->
 
-    <div class="section-title">DESCRIPTION OF SERVICES</div>
+    <div class="section-title">
+        DESCRIPTION OF SERVICES
+    </div>
 
     <table>
 
@@ -579,7 +635,6 @@ td input {
         </colgroup>
 
         <thead>
-
             <tr>
                 <th>Description</th>
                 <th>Qty</th>
@@ -587,20 +642,19 @@ td input {
                 <th>Amount (₦)</th>
                 <th class="no-print"></th>
             </tr>
-
         </thead>
 
         <tbody id="items">
 
             <tr>
-
                 <td>
                     <input placeholder="Fumigation service">
                 </td>
 
                 <td>
                     <input type="number" class="qty"
-                           value="1" min="0" oninput="calculate()">
+                           value="1" min="0" step="any"
+                           oninput="calculate()">
                 </td>
 
                 <td>
@@ -615,7 +669,6 @@ td input {
                     <button class="remove-btn"
                             onclick="removeRow(this)">X</button>
                 </td>
-
             </tr>
 
         </tbody>
@@ -626,7 +679,7 @@ td input {
         + Add Service
     </button>
 
-    <!-- INVOICE TOTALS -->
+    <!-- TOTALS -->
 
     <div class="summary">
 
@@ -637,8 +690,12 @@ td input {
 
         <div>
             <span>Discount (₦):</span>
-            <input type="number" id="discount"
-                   value="0" min="0" step="0.01"
+
+            <input type="number"
+                   id="discount"
+                   value="0"
+                   min="0"
+                   step="0.01"
                    oninput="calculate()">
         </div>
 
@@ -657,32 +714,22 @@ td input {
 
         <p>
             Bank Name:
-            <input class="field" placeholder="Enter bank name">
+            <input class="field" value="Ecobank">
         </p>
 
         <p>
             Account Name:
-            <input class="field" placeholder="Enter account name">
+            <input class="field" value="Felix Edward Ufuoma">
         </p>
 
         <p>
             Account Number:
-            <input class="field" placeholder="Enter account number">
+            <input class="field" value="4891117374">
         </p>
 
         <h4>TERMS & CONDITIONS</h4>
 
         <textarea rows="2">Payment is expected as agreed. Thank you for choosing FECO Fumigation & Cleaning Services.</textarea>
-
-    </div>
-
-    <!-- SIGNATURES -->
-
-    <div class="signature">
-
-        <div>Prepared By / Authorised Signature</div>
-
-        <div>Customer's Signature</div>
 
     </div>
 
@@ -692,7 +739,9 @@ td input {
 
         <strong>FECO FUMIGATION & CLEANING SERVICES</strong>
 
-        <p>Professional Service. Clean Environment. Healthy Living.</p>
+        <p>
+            Professional Service. Clean Environment. Healthy Living.
+        </p>
 
         <p>Thank you for your patronage!</p>
 
@@ -700,7 +749,7 @@ td input {
 
 </div>
 
-<!-- ACTION BUTTONS -->
+<!-- SCREEN BUTTONS - NEVER PRINTED -->
 
 <div class="actions">
 
@@ -716,8 +765,9 @@ td input {
 
 <script>
 
-// Set today's local date
+// Get local date without UTC timezone errors
 function getLocalDate() {
+
     const date = new Date();
 
     const year = date.getFullYear();
@@ -729,12 +779,14 @@ function getLocalDate() {
 
 document.getElementById("invoiceDate").value = getLocalDate();
 
-// Format Nigerian Naira
+// Format Naira
 function money(value) {
+
     return "₦" + value.toLocaleString("en-NG", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
+
 }
 
 // Calculate invoice
@@ -775,7 +827,7 @@ function calculate() {
 
 }
 
-// Add service row
+// Add service
 function addRow() {
 
     const tbody = document.getElementById("items");
@@ -789,7 +841,8 @@ function addRow() {
 
         <td>
             <input type="number" class="qty"
-                   value="1" min="0" oninput="calculate()">
+                   value="1" min="0" step="any"
+                   oninput="calculate()">
         </td>
 
         <td>
@@ -812,7 +865,7 @@ function addRow() {
 
 }
 
-// Remove service row
+// Remove service
 function removeRow(button) {
 
     button.closest("tr").remove();
