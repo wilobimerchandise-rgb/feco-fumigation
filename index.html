@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FECO Invoice</title>
+<title>FECO Document Generator</title>
 
 <style>
 * {
@@ -14,18 +14,63 @@
 body {
     margin: 0;
     padding: 20px;
-    background: #eef1f5;
+    background: #e9edf0;
     font-family: Arial, Helvetica, sans-serif;
     color: #222;
 }
 
-.invoice {
+:root {
+    --green: #176b3a;
+    --dark-green: #10552d;
+}
+
+/* DOCUMENT TYPE CONTROLS */
+
+.controls {
+    max-width: 850px;
+    margin: 0 auto 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.controls label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.controls select {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.controls button {
+    background: var(--green);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* MAIN DOCUMENT */
+
+.document {
     width: 100%;
     max-width: 850px;
+    min-height: 277mm;
     margin: auto;
     padding: 25px 32px;
     background: white;
     box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
 }
 
 /* LETTERHEAD */
@@ -33,22 +78,21 @@ body {
 .header {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding-bottom: 10px;
-    border-bottom: 3px solid #176b3a;
+    gap: 17px;
+    padding-bottom: 12px;
+    border-bottom: 5px solid var(--green);
 }
 
 .logo {
-    width: 100px;
-    height: 85px;
+    width: 105px;
+    height: 90px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-
-    border: 0 !important;
-    outline: 0 !important;
+    border: none !important;
+    outline: none !important;
     box-shadow: none !important;
     background: transparent !important;
 }
@@ -57,17 +101,14 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
-
-    border: 0 !important;
-    outline: 0 !important;
+    border: none !important;
+    outline: none !important;
     box-shadow: none !important;
-    background: transparent !important;
 }
 
 .logo-placeholder {
     color: #aaa;
     font-size: 11px;
-    border: none !important;
 }
 
 .company {
@@ -77,29 +118,29 @@ body {
 
 .company h1 {
     margin: 0;
-    font-size: 27px;
-    color: #176b3a;
+    color: var(--green);
+    font-size: 28px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .company h3 {
-    margin: 3px 0 4px;
+    margin: 3px 0 5px;
     font-size: 14px;
     color: #333;
 }
 
 .company .services {
+    margin: 0 0 7px;
     font-size: 10px;
-    margin: 0 0 6px;
 }
 
 .contact-line {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 5px 14px;
-    font-size: 10px;
+    gap: 12px;
+    font-size: 9px;
     line-height: 1.5;
 }
 
@@ -107,40 +148,48 @@ body {
     white-space: nowrap;
 }
 
-/* INVOICE TITLE */
+/* DOCUMENT HEADING */
 
-.invoice-title {
+.document-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 13px 0;
+    margin: 18px 0 17px;
 }
 
-.invoice-title h2 {
-    margin: 0;
-    font-size: 26px;
-    color: #176b3a;
+.document-title h2 {
+    color: var(--green);
+    font-size: 27px;
     letter-spacing: 1px;
+    margin: 0;
 }
 
-.invoice-info {
+.document-info {
     text-align: right;
     font-size: 11px;
-    line-height: 1.9;
+    line-height: 2;
 }
 
-.invoice-info input {
+.document-info input {
     width: 125px;
     text-align: right;
 }
 
-/* INPUTS */
+.info-row {
+    display: block;
+}
+
+.due-date-row.hidden {
+    display: none;
+}
+
+/* GENERAL INPUTS */
 
 .field {
     border: none;
-    border-bottom: 1px dotted #bbb;
+    border-bottom: 1px dotted #aaa;
     background: transparent;
-    padding: 3px;
+    padding: 4px;
     font-family: inherit;
     font-size: 11px;
     color: #222;
@@ -148,52 +197,80 @@ body {
 }
 
 .field:focus {
-    border-bottom: 1px solid #176b3a;
+    border-bottom: 1px solid var(--green);
 }
 
-/* CUSTOMER INFORMATION */
+/* CUSTOMER DETAILS */
 
 .customer {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    margin: 13px 0 15px;
+    gap: 35px;
+    margin: 10px 0 23px;
 }
 
 .section-title {
-    color: #176b3a;
     font-size: 12px;
     font-weight: bold;
-    margin-bottom: 7px;
+    color: var(--green);
+    margin-bottom: 9px;
 }
 
 .customer input {
     display: block;
     width: 100%;
-    margin-bottom: 5px;
+    margin-bottom: 9px;
 }
 
-/* SERVICES TABLE */
+.customer .contact-person {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+.contact-person label {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.contact-person input {
+    margin: 0;
+    min-width: 0;
+    flex: 1;
+}
+
+/* SERVICE TABLE */
+
+.services-section {
+    margin-top: 2px;
+}
 
 table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    margin-top: 8px;
+    margin-top: 10px;
+}
+
+thead {
+    display: table-header-group;
 }
 
 th {
-    background: #176b3a;
+    background: var(--green);
     color: white;
     text-align: left;
     font-size: 11px;
-    padding: 9px 6px;
+    padding: 11px 7px;
 }
 
 td {
-    padding: 5px;
     border-bottom: 1px solid #ddd;
+    padding: 8px 6px;
     font-size: 11px;
+    vertical-align: middle;
 }
 
 td input {
@@ -203,6 +280,7 @@ td input {
     background: transparent;
     font-size: 11px;
     padding: 5px 2px;
+    font-family: inherit;
 }
 
 .amount {
@@ -212,13 +290,14 @@ td input {
 }
 
 .add-btn {
-    background: #176b3a;
+    background: var(--green);
     color: white;
-    padding: 8px 12px;
+    padding: 9px 13px;
     border: none;
     border-radius: 3px;
-    margin-top: 8px;
+    margin-top: 10px;
     cursor: pointer;
+    font-size: 11px;
 }
 
 .remove-btn {
@@ -231,53 +310,85 @@ td input {
 
 /* TOTALS */
 
+.totals-section {
+    margin-top: 17px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
 .summary {
-    width: 280px;
-    margin: 12px 0 13px auto;
+    width: 310px;
+    max-width: 100%;
+    margin: 0 0 0 auto;
 }
 
 .summary div {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px;
+    padding: 8px 6px;
     border-bottom: 1px solid #ddd;
     font-size: 12px;
 }
 
 .summary input {
-    width: 105px;
+    width: 110px;
     text-align: right;
     border: none;
     border-bottom: 1px dotted #aaa;
     outline: none;
     font-size: 12px;
+    padding: 4px;
 }
 
 .summary .total {
-    background: #176b3a;
+    background: var(--green);
     color: white;
     font-weight: bold;
-    font-size: 16px;
-    padding: 10px;
+    font-size: 17px;
+    padding: 12px 10px;
 }
 
-/* PAYMENT INFORMATION */
+/* AMOUNT IN WORDS */
+
+.amount-words {
+    margin: 13px 0 0;
+    padding: 8px 4px;
+    font-size: 11px;
+    line-height: 1.6;
+    border-bottom: 1px solid #333;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.amount-words strong {
+    color: var(--green);
+}
+
+#amountWords {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: bold;
+}
+
+/* PAYMENT */
 
 .notes {
-    margin-top: 12px;
+    margin-top: 23px;
     font-size: 11px;
-    line-height: 1.5;
+    line-height: 1.6;
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .notes h4 {
-    color: #176b3a;
+    color: var(--green);
     font-size: 12px;
-    margin: 9px 0 5px;
+    margin: 12px 0 7px;
 }
 
 .notes p {
-    margin: 4px 0;
+    margin: 5px 0;
 }
 
 .notes input {
@@ -288,34 +399,36 @@ td input {
 .notes textarea {
     width: 100%;
     resize: none;
-    padding: 5px;
+    padding: 8px;
     font-family: inherit;
     font-size: 11px;
-    line-height: 1.4;
+    line-height: 1.5;
     border: 1px solid #ddd;
 }
 
 /* FOOTER */
 
 .footer {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 3px solid var(--green);
     text-align: center;
-    border-top: 2px solid #176b3a;
-    margin-top: 13px;
-    padding-top: 8px;
     font-size: 10px;
     color: #555;
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .footer strong {
-    color: #176b3a;
-    font-size: 11px;
+    color: var(--green);
+    font-size: 12px;
 }
 
 .footer p {
-    margin: 3px 0;
+    margin: 4px 0;
 }
 
-/* ACTION BUTTONS */
+/* SCREEN ACTIONS */
 
 .actions {
     max-width: 850px;
@@ -326,10 +439,10 @@ td input {
 }
 
 .actions button {
-    padding: 11px 16px;
+    padding: 11px 17px;
     border: none;
     color: white;
-    background: #176b3a;
+    background: var(--green);
     cursor: pointer;
     border-radius: 4px;
 }
@@ -338,15 +451,16 @@ td input {
     background: #263746;
 }
 
-/* MOBILE DISPLAY */
+/* MOBILE */
 
 @media(max-width: 600px) {
     body {
         padding: 7px;
     }
 
-    .invoice {
+    .document {
         padding: 14px 10px;
+        min-height: 0;
     }
 
     .header {
@@ -366,16 +480,21 @@ td input {
         font-size: 10px;
     }
 
+    .company .services {
+        font-size: 8px;
+    }
+
     .contact-line {
+        flex-wrap: wrap;
         gap: 3px 8px;
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .contact-line span {
         white-space: normal;
     }
 
-    .invoice-title h2 {
+    .document-title h2 {
         font-size: 21px;
     }
 
@@ -383,8 +502,12 @@ td input {
         gap: 10px;
     }
 
+    .customer .contact-person {
+        flex-wrap: wrap;
+    }
+
     th, td {
-        padding: 4px 3px;
+        padding: 5px 3px;
         font-size: 9px;
     }
 
@@ -395,6 +518,10 @@ td input {
     .summary {
         width: 100%;
     }
+
+    .controls {
+        padding: 10px;
+    }
 }
 
 /* PRINT SETTINGS */
@@ -403,14 +530,14 @@ td input {
 
     @page {
         size: A4 portrait;
-        margin: 7mm;
+        margin: 10mm;
     }
 
     html, body {
-        width: 100%;
         margin: 0 !important;
         padding: 0 !important;
         background: white !important;
+        width: 100%;
     }
 
     body {
@@ -418,13 +545,24 @@ td input {
         print-color-adjust: exact !important;
     }
 
-    .invoice {
+    .controls,
+    .actions,
+    .add-btn,
+    .remove-btn,
+    .no-print {
+        display: none !important;
+    }
+
+    .document {
         width: 100%;
         max-width: none;
+        min-height: 0;
         margin: 0;
         padding: 0;
+        display: block;
         box-shadow: none !important;
         border: none !important;
+        background: white !important;
     }
 
     .logo,
@@ -436,36 +574,58 @@ td input {
         background: transparent !important;
     }
 
-    .actions,
-    .add-btn,
-    .remove-btn,
-    .no-print {
-        display: none !important;
-    }
-
     input, textarea {
+        color: #222 !important;
         border: none !important;
         outline: none !important;
         box-shadow: none !important;
         background: transparent !important;
-        color: #222 !important;
         -webkit-appearance: none;
         appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #777 !important;
+        opacity: 1 !important;
     }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
         display: none !important;
     }
 
-    .header,
-    .invoice-title,
+    .contact-line {
+        flex-wrap: nowrap;
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .contact-line span {
+        white-space: nowrap;
+    }
+
     .customer,
-    table,
-    .summary,
+    .document-title,
+    .header,
+    .totals-section,
+    .amount-words,
     .notes,
     .footer {
         break-inside: avoid;
         page-break-inside: avoid;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tfoot {
+        display: table-footer-group;
     }
 
     tr {
@@ -473,38 +633,21 @@ td input {
         page-break-inside: avoid;
     }
 
-    .contact-line {
-        flex-wrap: nowrap;
-        gap: 12px;
-        font-size: 9px;
-    }
-
-    .contact-line span {
-        white-space: nowrap;
-    }
-
-    .company h1 {
-        font-size: 24px;
-    }
-
-    .company h3 {
-        font-size: 12px;
-    }
-
-    .invoice-title {
-        margin: 10px 0;
-    }
-
-    .customer {
-        margin: 9px 0 11px;
+    .services-section {
+        break-inside: auto;
+        page-break-inside: auto;
     }
 
     .notes {
-        margin-top: 9px;
+        margin-top: 23px;
     }
 
     .footer {
-        margin-top: 9px;
+        margin-top: 32px;
+    }
+
+    .document-title {
+        margin: 14px 0;
     }
 }
 </style>
@@ -512,9 +655,34 @@ td input {
 
 <body>
 
-<div class="invoice">
+<!-- DOCUMENT TYPE SELECTOR -->
 
-    <!-- FECO LETTERHEAD -->
+<div class="controls">
+
+    <label for="documentType">Document Type:</label>
+
+    <select id="documentType" onchange="changeDocumentType()">
+        <option value="invoice">Invoice</option>
+        <option value="receipt">Receipt</option>
+        <option value="quotation">Quotation</option>
+    </select>
+
+    <button onclick="window.print()">
+        Print / Save as PDF
+    </button>
+
+    <button onclick="newDocument()">
+        New Document
+    </button>
+
+</div>
+
+
+<!-- DOCUMENT -->
+
+<div class="document" id="document">
+
+    <!-- COMPANY LETTERHEAD -->
 
     <div class="header">
 
@@ -537,6 +705,7 @@ td input {
             </p>
 
             <div class="contact-line">
+
                 <span>
                     <strong>Address:</strong>
                     5 Aboto Alfa Street, Ilogbo, Ojo, Lagos
@@ -551,38 +720,42 @@ td input {
                     <strong>Email:</strong>
                     fecofumigations@gmail.com
                 </span>
+
             </div>
 
         </div>
 
     </div>
 
-    <!-- INVOICE DETAILS -->
 
-    <div class="invoice-title">
+    <!-- DOCUMENT HEADING -->
 
-        <h2>INVOICE</h2>
+    <div class="document-title">
 
-        <div class="invoice-info">
+        <h2 id="documentHeading">INVOICE</h2>
 
-            <div>
-                Invoice No:
-                <input class="field" type="text" value="FECO-001">
+        <div class="document-info">
+
+            <div class="info-row">
+                <span id="numberLabel">Invoice No:</span>
+                <input class="field" id="documentNumber"
+                       type="text" value="FECO-001">
             </div>
 
-            <div>
+            <div class="info-row">
                 Date:
-                <input class="field" type="date" id="invoiceDate">
+                <input class="field" id="documentDate" type="date">
             </div>
 
-            <div>
+            <div class="info-row due-date-row" id="dueDateRow">
                 Due Date:
-                <input class="field" type="date">
+                <input class="field" id="dueDate" type="date">
             </div>
 
         </div>
 
     </div>
+
 
     <!-- CUSTOMER DETAILS -->
 
@@ -612,105 +785,129 @@ td input {
 
             <input class="field" placeholder="Service Type">
 
-            <input class="field" placeholder="Contact Person">
+            <div class="contact-person">
+                <label>Contact Person:</label>
+                <input class="field" placeholder="Enter contact person's name">
+            </div>
 
         </div>
 
     </div>
 
-    <!-- SERVICE DESCRIPTION -->
 
-    <div class="section-title">
-        DESCRIPTION OF SERVICES
-    </div>
+    <!-- SERVICES -->
 
-    <table>
+    <div class="services-section">
 
-        <colgroup>
-            <col style="width:43%">
-            <col style="width:13%">
-            <col style="width:19%">
-            <col style="width:20%">
-            <col style="width:5%">
-        </colgroup>
-
-        <thead>
-            <tr>
-                <th>Description</th>
-                <th>Qty</th>
-                <th>Rate (₦)</th>
-                <th>Amount (₦)</th>
-                <th class="no-print"></th>
-            </tr>
-        </thead>
-
-        <tbody id="items">
-
-            <tr>
-                <td>
-                    <input placeholder="Fumigation service">
-                </td>
-
-                <td>
-                    <input type="number" class="qty"
-                           value="1" min="0" step="any"
-                           oninput="calculate()">
-                </td>
-
-                <td>
-                    <input type="number" class="rate"
-                           value="0" min="0" step="0.01"
-                           oninput="calculate()">
-                </td>
-
-                <td class="amount">₦0.00</td>
-
-                <td class="no-print">
-                    <button class="remove-btn"
-                            onclick="removeRow(this)">X</button>
-                </td>
-            </tr>
-
-        </tbody>
-
-    </table>
-
-    <button class="add-btn no-print" onclick="addRow()">
-        + Add Service
-    </button>
-
-    <!-- TOTALS -->
-
-    <div class="summary">
-
-        <div>
-            <span>Subtotal:</span>
-            <strong id="subtotal">₦0.00</strong>
+        <div class="section-title">
+            DESCRIPTION OF SERVICES
         </div>
 
-        <div>
-            <span>Discount (₦):</span>
+        <table>
 
-            <input type="number"
-                   id="discount"
-                   value="0"
-                   min="0"
-                   step="0.01"
-                   oninput="calculate()">
-        </div>
+            <colgroup>
+                <col style="width:43%">
+                <col style="width:13%">
+                <col style="width:19%">
+                <col style="width:20%">
+                <col style="width:5%">
+            </colgroup>
 
-        <div class="total">
-            <span>GRAND TOTAL:</span>
-            <span id="grandTotal">₦0.00</span>
-        </div>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Rate (₦)</th>
+                    <th>Amount (₦)</th>
+                    <th class="no-print"></th>
+                </tr>
+            </thead>
+
+            <tbody id="items">
+
+                <tr>
+                    <td>
+                        <input placeholder="Fumigation service">
+                    </td>
+
+                    <td>
+                        <input type="number" class="qty"
+                               value="1" min="0" step="any"
+                               oninput="calculate()">
+                    </td>
+
+                    <td>
+                        <input type="number" class="rate"
+                               value="0" min="0" step="0.01"
+                               oninput="calculate()">
+                    </td>
+
+                    <td class="amount">₦0.00</td>
+
+                    <td class="no-print">
+                        <button class="remove-btn"
+                                onclick="removeRow(this)">X</button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <button class="add-btn no-print" onclick="addRow()">
+            + Add Service
+        </button>
 
     </div>
 
-    <!-- PAYMENT INFORMATION -->
+
+    <!-- TOTALS AND AMOUNT IN WORDS -->
+
+    <div class="totals-section">
+
+        <div class="summary">
+
+            <div>
+                <span>Subtotal:</span>
+                <strong id="subtotal">₦0.00</strong>
+            </div>
+
+            <div>
+                <span>Discount (₦):</span>
+
+                <input type="number"
+                       id="discount"
+                       value="0"
+                       min="0"
+                       step="0.01"
+                       oninput="calculate()">
+            </div>
+
+            <div class="total">
+                <span id="totalLabel">GRAND TOTAL:</span>
+                <span id="grandTotal">₦0.00</span>
+            </div>
+
+        </div>
+
+        <div class="amount-words">
+
+            <strong>AMOUNT IN WORDS:</strong>
+
+            <span id="amountWords">
+                Zero Naira Only
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAYMENT INFORMATION AND TERMS -->
 
     <div class="notes">
 
-        <h4>PAYMENT INFORMATION</h4>
+        <h4 id="paymentHeading">PAYMENT INFORMATION</h4>
 
         <p>
             Bank Name:
@@ -729,9 +926,10 @@ td input {
 
         <h4>TERMS & CONDITIONS</h4>
 
-        <textarea rows="2">Payment is expected as agreed. Thank you for choosing FECO Fumigation & Cleaning Services.</textarea>
+        <textarea id="terms" rows="3">Payment is expected as agreed. Thank you for choosing FECO Fumigation & Cleaning Services.</textarea>
 
     </div>
+
 
     <!-- FOOTER -->
 
@@ -749,23 +947,11 @@ td input {
 
 </div>
 
-<!-- SCREEN BUTTONS - NEVER PRINTED -->
-
-<div class="actions">
-
-    <button class="print" onclick="window.print()">
-        Print / Save as PDF
-    </button>
-
-    <button onclick="window.location.reload()">
-        New Invoice / Reset
-    </button>
-
-</div>
 
 <script>
 
-// Get local date without UTC timezone errors
+// LOCAL DATE
+
 function getLocalDate() {
 
     const date = new Date();
@@ -777,9 +963,115 @@ function getLocalDate() {
     return `${year}-${month}-${day}`;
 }
 
-document.getElementById("invoiceDate").value = getLocalDate();
+document.getElementById("documentDate").value = getLocalDate();
 
-// Format Naira
+
+// NUMBER TO WORDS
+
+function numberToWords(number) {
+
+    const ones = [
+        "", "One", "Two", "Three", "Four", "Five",
+        "Six", "Seven", "Eight", "Nine", "Ten",
+        "Eleven", "Twelve", "Thirteen", "Fourteen",
+        "Fifteen", "Sixteen", "Seventeen", "Eighteen",
+        "Nineteen"
+    ];
+
+    const tens = [
+        "", "", "Twenty", "Thirty", "Forty",
+        "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"
+    ];
+
+    function convertBelowThousand(num) {
+
+        let result = "";
+
+        if (num >= 100) {
+            result += ones[Math.floor(num / 100)] + " Hundred ";
+            num %= 100;
+        }
+
+        if (num >= 20) {
+            result += tens[Math.floor(num / 10)];
+
+            if (num % 10 !== 0) {
+                result += " " + ones[num % 10];
+            }
+
+        } else if (num > 0) {
+            result += ones[num];
+        }
+
+        return result.trim();
+    }
+
+    function convertWhole(num) {
+
+        if (num === 0) return "Zero";
+
+        const units = [
+            "",
+            "Thousand",
+            "Million",
+            "Billion",
+            "Trillion"
+        ];
+
+        let parts = [];
+        let index = 0;
+
+        while (num > 0) {
+
+            const group = num % 1000;
+
+            if (group > 0) {
+
+                let text = convertBelowThousand(group);
+
+                if (units[index]) {
+                    text += " " + units[index];
+                }
+
+                parts.unshift(text);
+            }
+
+            num = Math.floor(num / 1000);
+            index++;
+
+        }
+
+        return parts.join(" ").trim();
+    }
+
+    const whole = Math.floor(number + 0.000001);
+    const result = convertWhole(whole);
+
+    return result;
+}
+
+
+// AMOUNT IN WORDS
+
+function amountInWords(amount) {
+
+    const koboTotal = Math.round(Math.max(0, amount) * 100);
+
+    const naira = Math.floor(koboTotal / 100);
+    const kobo = koboTotal % 100;
+
+    let result = numberToWords(naira) + " Naira";
+
+    if (kobo > 0) {
+        result += " And " + numberToWords(kobo) + " Kobo";
+    }
+
+    return result + " Only";
+}
+
+
+// CURRENCY FORMATTING
+
 function money(value) {
 
     return "₦" + value.toLocaleString("en-NG", {
@@ -789,7 +1081,9 @@ function money(value) {
 
 }
 
-// Calculate invoice
+
+// CALCULATE TOTALS
+
 function calculate() {
 
     let subtotal = 0;
@@ -825,9 +1119,14 @@ function calculate() {
 
     document.getElementById("grandTotal").textContent = money(total);
 
+    document.getElementById("amountWords").textContent =
+        amountInWords(total);
+
 }
 
-// Add service
+
+// ADD SERVICE ROW
+
 function addRow() {
 
     const tbody = document.getElementById("items");
@@ -865,7 +1164,9 @@ function addRow() {
 
 }
 
-// Remove service
+
+// REMOVE SERVICE ROW
+
 function removeRow(button) {
 
     button.closest("tr").remove();
@@ -874,7 +1175,156 @@ function removeRow(button) {
 
 }
 
-// Initial calculation
+
+// DOCUMENT TYPE SWITCHER
+
+function changeDocumentType() {
+
+    const type = document.getElementById("documentType").value;
+
+    const heading = document.getElementById("documentHeading");
+    const numberLabel = document.getElementById("numberLabel");
+    const totalLabel = document.getElementById("totalLabel");
+    const dueDateRow = document.getElementById("dueDateRow");
+    const paymentHeading = document.getElementById("paymentHeading");
+    const terms = document.getElementById("terms");
+
+    if (type === "invoice") {
+
+        heading.textContent = "INVOICE";
+        numberLabel.textContent = "Invoice No:";
+        totalLabel.textContent = "GRAND TOTAL:";
+        dueDateRow.classList.remove("hidden");
+        paymentHeading.textContent = "PAYMENT INFORMATION";
+
+        terms.value =
+            "Payment is expected as agreed. Thank you for choosing FECO Fumigation & Cleaning Services.";
+
+    }
+
+    else if (type === "receipt") {
+
+        heading.textContent = "RECEIPT";
+        numberLabel.textContent = "Receipt No:";
+        totalLabel.textContent = "AMOUNT RECEIVED:";
+        dueDateRow.classList.add("hidden");
+        paymentHeading.textContent = "PAYMENT DETAILS";
+
+        terms.value =
+            "We acknowledge receipt of the payment stated above. Thank you for choosing FECO Fumigation & Cleaning Services.";
+
+    }
+
+    else if (type === "quotation") {
+
+        heading.textContent = "QUOTATION";
+        numberLabel.textContent = "Quotation No:";
+        totalLabel.textContent = "QUOTATION TOTAL:";
+        dueDateRow.classList.add("hidden");
+        paymentHeading.textContent = "PAYMENT INFORMATION";
+
+        terms.value =
+            "This quotation is subject to confirmation. Prices and service arrangements should be agreed before work commences. Thank you for considering FECO Fumigation & Cleaning Services.";
+
+    }
+
+}
+
+
+// NEW DOCUMENT
+
+function newDocument() {
+
+    if (!confirm("Start a new document? All current entries will be cleared.")) {
+        return;
+    }
+
+    document.querySelectorAll(
+        ".customer input, .services-section td input, .notes input"
+    ).forEach(input => {
+
+        if (input.classList.contains("qty")) {
+            input.value = 1;
+        } else if (input.classList.contains("rate")) {
+            input.value = 0;
+        } else if (input.classList.contains("notes-placeholder")) {
+            input.value = "";
+        } else {
+            input.value = "";
+        }
+
+    });
+
+    // Keep one empty service row
+    const tbody = document.getElementById("items");
+
+    tbody.innerHTML = `
+        <tr>
+            <td><input placeholder="Fumigation service"></td>
+            <td><input type="number" class="qty"
+                       value="1" min="0" step="any"
+                       oninput="calculate()"></td>
+            <td><input type="number" class="rate"
+                       value="0" min="0" step="0.01"
+                       oninput="calculate()"></td>
+            <td class="amount">₦0.00</td>
+            <td class="no-print">
+                <button class="remove-btn"
+                        onclick="removeRow(this)">X</button>
+            </td>
+        </tr>
+    `;
+
+    document.getElementById("discount").value = 0;
+    document.getElementById("documentNumber").value = "";
+    document.getElementById("documentDate").value = getLocalDate();
+    document.getElementById("dueDate").value = "";
+
+    document.getElementById("documentType").value = "invoice";
+
+    document.querySelectorAll(".document-info input").forEach(input => {
+        if (input.id !== "documentDate" &&
+            input.id !== "documentNumber") {
+            input.value = "";
+        }
+    });
+
+    changeDocumentType();
+    calculate();
+
+}
+
+
+// HIDE EMPTY DUE DATE ON PRINT
+
+function updateDueDateVisibility() {
+
+    const dueDate = document.getElementById("dueDate");
+    const dueDateRow = document.getElementById("dueDateRow");
+
+    if (!dueDate.value) {
+        dueDateRow.classList.add("hidden");
+    } else {
+        dueDateRow.classList.remove("hidden");
+    }
+
+}
+
+document.getElementById("dueDate").addEventListener(
+    "change",
+    updateDueDateVisibility
+);
+
+document.getElementById("dueDate").addEventListener(
+    "input",
+    updateDueDateVisibility
+);
+
+
+// INITIALISE
+
+changeDocumentType();
+updateDueDateVisibility();
 calculate();
 
 </script>
