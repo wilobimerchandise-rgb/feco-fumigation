@@ -13,8 +13,6 @@
     --dark-green: #10552d;
     --light-green: #eaf3ed;
     --text: #252525;
-    --muted: #666;
-    --border: #dedede;
 }
 
 * {
@@ -29,7 +27,7 @@ body {
     color: var(--text);
 }
 
-/* TOP CONTROLS */
+/* CONTROLS */
 
 .controls {
     max-width: 850px;
@@ -68,13 +66,11 @@ body {
     cursor: pointer;
     font-weight: 600;
     font-size: 12px;
-    transition: background .2s ease, transform .2s ease;
 }
 
 .controls button:hover,
 .actions button:hover {
     background: var(--dark-green);
-    transform: translateY(-1px);
 }
 
 /* DOCUMENT */
@@ -91,7 +87,7 @@ body {
     box-shadow: 0 3px 18px rgba(0,0,0,.08);
 }
 
-/* LARGE BACKGROUND WATERMARK */
+/* WATERMARK */
 
 .document::before {
     content: "";
@@ -161,13 +157,12 @@ body {
     margin: 3px 0 5px;
     font-size: 14px;
     color: #333;
-    letter-spacing: .3px;
 }
 
 .company .services {
     margin: 0 0 8px;
     font-size: 10px;
-    color: var(--muted);
+    color: #666;
 }
 
 .contact-line {
@@ -210,10 +205,6 @@ body {
     text-align: right;
 }
 
-.info-row {
-    display: block;
-}
-
 .due-date-row.hidden {
     display: none !important;
 }
@@ -249,7 +240,6 @@ body {
     font-weight: bold;
     color: var(--green);
     margin-bottom: 10px;
-    letter-spacing: .2px;
 }
 
 .customer input {
@@ -258,7 +248,7 @@ body {
     margin-bottom: 10px;
 }
 
-.customer .contact-person {
+.contact-person {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -393,14 +383,14 @@ td input {
     border-radius: 2px;
 }
 
-/* AMOUNT IN WORDS */
+/* AMOUNT IN WORDS - NO UNDERLINE */
 
 .amount-words {
     margin: 15px 0 0;
     padding: 10px 4px;
     font-size: 11px;
     line-height: 1.7;
-    border-bottom: 1px solid #333;
+    border: none;
     break-inside: avoid;
     page-break-inside: avoid;
 }
@@ -410,9 +400,9 @@ td input {
 }
 
 #amountWords {
-    text-decoration: underline;
-    text-underline-offset: 3px;
     font-weight: bold;
+    text-decoration: none !important;
+    border: none !important;
 }
 
 /* PAYMENT AND TERMS */
@@ -453,18 +443,24 @@ td input {
     background: rgba(255,255,255,.65);
 }
 
-/* PROFESSIONAL FOOTER */
+/* FOOTER - CORRECTED */
 
 .footer {
-    margin-top: 55px;
-    padding: 15px 5px 5px;
+    margin-top: 18px;
+    padding: 12px 5px 5px;
     border-top: 3px solid var(--green);
     text-align: center;
     font-size: 10px;
     line-height: 1.6;
     color: #555;
+
+    /* Keep divider and footer wording together */
     break-inside: avoid;
     page-break-inside: avoid;
+
+    /* Do not force footer onto a new page */
+    break-before: avoid-page;
+    page-break-before: avoid;
 }
 
 .footer strong {
@@ -475,20 +471,6 @@ td input {
 
 .footer p {
     margin: 4px 0;
-}
-
-/* SCREEN ACTIONS */
-
-.actions {
-    max-width: 850px;
-    margin: 18px auto;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.actions .print {
-    background: #263746;
 }
 
 /* MOBILE */
@@ -570,7 +552,7 @@ td input {
     }
 }
 
-/* A4 PRINT */
+/* PRINT SETTINGS */
 
 @media print {
 
@@ -602,7 +584,7 @@ td input {
     .document {
         width: 100%;
         max-width: none;
-        min-height: 0;
+        min-height: 0 !important;
         margin: 0;
         padding: 0;
         box-shadow: none !important;
@@ -664,8 +646,7 @@ td input {
     .customer,
     .totals-section,
     .amount-words,
-    .notes,
-    .footer {
+    .notes {
         break-inside: avoid;
         page-break-inside: avoid;
     }
@@ -693,16 +674,32 @@ td input {
         margin-top: 26px;
     }
 
+    /* Important: smaller footer spacing for PDF */
     .footer {
-        margin-top: 55px;
+        margin-top: 18px !important;
+        padding-top: 10px;
+        border-top: 3px solid var(--green);
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+
+        break-before: avoid-page;
+        page-break-before: avoid;
+    }
+
+    #amountWords {
+        text-decoration: none !important;
+        border: none !important;
+    }
+
+    .amount-words {
+        border: none !important;
     }
 }
 </style>
 </head>
 
 <body>
-
-<!-- DOCUMENT CONTROLS -->
 
 <div class="controls">
 
@@ -724,8 +721,6 @@ td input {
 
 </div>
 
-
-<!-- MAIN DOCUMENT -->
 
 <div class="document" id="document">
 
@@ -783,18 +778,18 @@ td input {
 
         <div class="document-info">
 
-            <div class="info-row">
+            <div>
                 <span id="numberLabel">Invoice No:</span>
                 <input class="field" id="documentNumber"
                        type="text" value="FECO-001">
             </div>
 
-            <div class="info-row">
+            <div>
                 Date:
                 <input class="field" id="documentDate" type="date">
             </div>
 
-            <div class="info-row due-date-row" id="dueDateRow">
+            <div class="due-date-row" id="dueDateRow">
                 Due Date:
                 <input class="field" id="dueDate" type="date">
             </div>
@@ -813,11 +808,8 @@ td input {
             <div class="section-title">BILL TO:</div>
 
             <input class="field" placeholder="Customer / Company Name">
-
             <input class="field" placeholder="Customer Address">
-
             <input class="field" placeholder="Phone Number">
-
             <input class="field" placeholder="Email Address">
 
         </div>
@@ -827,9 +819,7 @@ td input {
             <div class="section-title">SERVICE DETAILS:</div>
 
             <input class="field" placeholder="Service Location">
-
             <input class="field" type="date" title="Service Date">
-
             <input class="field" placeholder="Service Type">
 
             <div class="contact-person">
@@ -921,7 +911,6 @@ td input {
 
             <div>
                 <span>Discount (₦):</span>
-
                 <input type="number"
                        id="discount"
                        value="0"
@@ -938,17 +927,14 @@ td input {
         </div>
 
         <div class="amount-words">
-
             <strong>AMOUNT IN WORDS:</strong>
-
             <span id="amountWords">Zero Naira Only</span>
-
         </div>
 
     </div>
 
 
-    <!-- PAYMENT INFORMATION AND TERMS -->
+    <!-- PAYMENT AND TERMS -->
 
     <div class="notes">
 
@@ -1040,7 +1026,6 @@ function numberToWords(number) {
         }
 
         if (num >= 20) {
-
             result += tens[Math.floor(num / 10)];
 
             if (num % 10 !== 0) {
@@ -1048,9 +1033,7 @@ function numberToWords(number) {
             }
 
         } else if (num > 0) {
-
             result += ones[num];
-
         }
 
         return result.trim();
@@ -1061,11 +1044,7 @@ function numberToWords(number) {
         if (num === 0) return "Zero";
 
         const units = [
-            "",
-            "Thousand",
-            "Million",
-            "Billion",
-            "Trillion"
+            "", "Thousand", "Million", "Billion", "Trillion"
         ];
 
         const parts = [];
@@ -1116,7 +1095,7 @@ function amountInWords(amount) {
 }
 
 
-// CURRENCY FORMAT
+// CURRENCY
 
 function money(value) {
 
@@ -1124,6 +1103,7 @@ function money(value) {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
+
 }
 
 
@@ -1173,14 +1153,10 @@ function calculate() {
 
 function addRow() {
 
-    const tbody = document.getElementById("items");
-
     const row = document.createElement("tr");
 
     row.innerHTML = `
-        <td>
-            <input placeholder="Enter service description">
-        </td>
+        <td><input placeholder="Enter service description"></td>
 
         <td>
             <input type="number" class="qty"
@@ -1202,7 +1178,7 @@ function addRow() {
         </td>
     `;
 
-    tbody.appendChild(row);
+    document.getElementById("items").appendChild(row);
 
     calculate();
 }
@@ -1276,29 +1252,28 @@ function newDocument() {
         return;
     }
 
-    // Clear customer and service details only.
-    // Preserve FECO bank information.
-
     document.querySelectorAll(".customer input").forEach(input => {
         input.value = "";
     });
 
-    // Restore one empty service row.
-
     document.getElementById("items").innerHTML = `
         <tr>
             <td><input placeholder="Fumigation service"></td>
+
             <td>
                 <input type="number" class="qty"
                        value="1" min="0" step="any"
                        oninput="calculate()">
             </td>
+
             <td>
                 <input type="number" class="rate"
                        value="0" min="0" step="0.01"
                        oninput="calculate()">
             </td>
+
             <td class="amount">₦0.00</td>
+
             <td class="no-print">
                 <button class="remove-btn"
                         onclick="removeRow(this)">X</button>
@@ -1316,7 +1291,6 @@ function newDocument() {
     changeDocumentType();
     updateDueDateVisibility();
     calculate();
-
 }
 
 
@@ -1325,9 +1299,11 @@ function newDocument() {
 function updateDueDateVisibility() {
 
     const dueDate = document.getElementById("dueDate");
-    const dueDateRow = document.getElementById("dueDateRow");
 
-    dueDateRow.classList.toggle("hidden", !dueDate.value);
+    document.getElementById("dueDateRow").classList.toggle(
+        "hidden",
+        !dueDate.value
+    );
 
 }
 
