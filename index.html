@@ -15,9 +15,7 @@
     --text: #171717;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -54,22 +52,15 @@ body {
     font-weight: bold;
 }
 
-.controls button:hover {
-    background: var(--dark-green);
-}
+.controls button:hover { background: var(--dark-green); }
 
 .controls select {
     border: 1px solid #ccc;
     background: white;
 }
 
-.preview-btn {
-    background: #303f35 !important;
-}
-
-.preview-active {
-    background: #b7791f !important;
-}
+.preview-btn { background: #303f35 !important; }
+.preview-active { background: #b7791f !important; }
 
 /* DOCUMENT */
 
@@ -204,9 +195,7 @@ body {
     font-family: inherit;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 /* SECTION HEADINGS */
 
@@ -230,13 +219,9 @@ body {
     margin-bottom: 28px;
 }
 
-.customer-column {
-    min-width: 0;
-}
+.customer-column { min-width: 0; }
 
-.customer-fields {
-    padding-left: 9px;
-}
+.customer-fields { padding-left: 9px; }
 
 .customer-fields input {
     display: block;
@@ -266,9 +251,7 @@ body {
 
 /* SERVICES TABLE */
 
-.services-section {
-    margin-bottom: 16px;
-}
+.services-section { margin-bottom: 16px; }
 
 table {
     width: 100%;
@@ -282,9 +265,7 @@ col.rate { width: 17%; }
 col.amount { width: 21%; }
 col.action { width: 0; }
 
-thead {
-    display: table-header-group;
-}
+thead { display: table-header-group; }
 
 th {
     background: var(--green);
@@ -296,9 +277,7 @@ th {
     text-align: center;
 }
 
-th:first-child {
-    text-align: left;
-}
+th:first-child { text-align: left; }
 
 td {
     padding: 10px 8px;
@@ -317,9 +296,7 @@ td input {
     color: #111;
 }
 
-td:not(:first-child) {
-    text-align: center;
-}
+td:not(:first-child) { text-align: center; }
 
 td.amount {
     text-align: right;
@@ -337,9 +314,7 @@ td.amount {
     font-size: 12px;
 }
 
-.remove-btn {
-    background: #b83232;
-}
+.remove-btn { background: #b83232; }
 
 /* TOTALS */
 
@@ -390,9 +365,7 @@ td.amount {
     gap: 10px;
 }
 
-.grand-total span:last-child {
-    white-space: nowrap;
-}
+.grand-total span:last-child { white-space: nowrap; }
 
 /* AMOUNT IN WORDS */
 
@@ -420,9 +393,7 @@ td.amount {
 
 /* PAYMENT INFORMATION */
 
-.notes {
-    margin-top: 24px;
-}
+.notes { margin-top: 24px; }
 
 .payment-details {
     padding-left: 9px;
@@ -442,9 +413,7 @@ td.amount {
 
 /* TERMS */
 
-.terms-section {
-    margin-top: 25px;
-}
+.terms-section { margin-top: 25px; }
 
 .terms-box {
     background: rgba(232,245,235,.9);
@@ -519,7 +488,7 @@ td.amount {
     font-style: italic;
 }
 
-/* PREVIEW MODE */
+/* PREVIEW */
 
 .document.preview-mode input,
 .document.preview-mode textarea {
@@ -589,13 +558,10 @@ td.amount {
     .contact-person { font-size: 11px; }
 
     th, td { font-size: 10px; padding: 7px 4px; }
-
     td input { font-size: 10px; }
 
     .summary { width: 100%; }
-
     .summary-row { font-size: 12px; }
-
     .grand-total { font-size: 14px; }
 
     .amount-words,
@@ -770,7 +736,6 @@ td.amount {
     }
 
     .appreciation h3 { font-size: 20px; }
-
     .appreciation p { font-size: 12px; }
 
     .footer {
@@ -782,7 +747,7 @@ td.amount {
 
     .footer strong { font-size: 14px; }
 
-    /* Hide native calendar controls */
+    /* Remove calendar icons from printed documents */
 
     input[type="date"] {
         appearance: none !important;
@@ -828,9 +793,7 @@ td.amount {
         page-break-inside: auto;
     }
 
-    thead {
-        display: table-header-group;
-    }
+    thead { display: table-header-group; }
 
     tr {
         break-inside: avoid;
@@ -841,6 +804,8 @@ td.amount {
 </head>
 
 <body>
+
+<!-- CONTROLS -->
 
 <div class="controls">
 
@@ -968,7 +933,7 @@ td.amount {
 
     </section>
 
-    <!-- SERVICE DESCRIPTION -->
+    <!-- SERVICES -->
 
     <section class="services-section">
 
@@ -1454,16 +1419,18 @@ function changeDocumentType() {
         numberLabel.textContent = "Invoice No:";
         totalLabel.textContent = "GRAND TOTAL:";
 
-        dueDateRow.classList.remove("hidden");
-
         paymentSection.classList.remove("hidden");
         termsSection.classList.remove("hidden");
-        appreciation.style.display = "none";
 
-        document.getElementById("paymentHeading");
+        appreciation.style.display = "none";
 
         terms.value =
             "Payment is expected as agreed. Thank you for choosing FECO Fumigation & Cleaning Services.";
+
+        dueDateRow.classList.toggle(
+            "hidden",
+            !document.getElementById("dueDate").value
+        );
 
     } else if (type === "receipt") {
 
@@ -1486,16 +1453,20 @@ function changeDocumentType() {
 
         dueDateRow.classList.add("hidden");
 
-        paymentSection.classList.remove("hidden");
+        // QUOTATION: HIDE PAYMENT INFORMATION ONLY.
+
+        paymentSection.classList.add("hidden");
+
+        // KEEP TERMS AND CONDITIONS VISIBLE.
+
         termsSection.classList.remove("hidden");
+
         appreciation.style.display = "none";
 
         terms.value =
             "This quotation is subject to confirmation. Prices and service arrangements should be agreed before work commences. Thank you for considering FECO Fumigation & Cleaning Services.";
 
     }
-
-    updateDueDateVisibility();
 
 }
 
