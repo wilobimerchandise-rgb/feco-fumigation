@@ -13,7 +13,6 @@
     --dark-green: #07572e;
     --pale-green: #eaf5ed;
     --text: #171717;
-    --border: #d8d8d8;
 }
 
 * {
@@ -40,20 +39,11 @@ body {
     flex-wrap: wrap;
 }
 
-.controls label {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.controls select,
-.controls button {
+.controls button,
+.controls select {
     padding: 10px 14px;
     border-radius: 5px;
-    font-size: 12px;
-}
-
-.controls select {
-    border: 1px solid #ccc;
+    font-size: 13px;
 }
 
 .controls button {
@@ -68,7 +58,20 @@ body {
     background: var(--dark-green);
 }
 
-/* A4 DOCUMENT */
+.controls select {
+    border: 1px solid #ccc;
+    background: white;
+}
+
+.preview-btn {
+    background: #303f35 !important;
+}
+
+.preview-active {
+    background: #b7791f !important;
+}
+
+/* DOCUMENT */
 
 .document {
     position: relative;
@@ -83,8 +86,6 @@ body {
     box-shadow: 0 3px 15px rgba(0,0,0,.13);
 }
 
-/* WATERMARK */
-
 .document::before {
     content: "";
     position: absolute;
@@ -98,7 +99,7 @@ body {
     opacity: .065;
 }
 
-/* LETTERHEAD */
+/* HEADER */
 
 .header {
     display: flex;
@@ -109,13 +110,12 @@ body {
 }
 
 .logo {
-    width: 220px;
-    height: 145px;
-    flex: 0 0 220px;
+    width: 165px;
+    height: 125px;
+    flex: 0 0 165px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
     border: none !important;
 }
 
@@ -135,57 +135,54 @@ body {
 
 .company h1 {
     color: var(--green);
-    font-size: 51px;
+    font-size: 43px;
     line-height: 1;
     margin: 0 0 5px;
     font-weight: 900;
-    letter-spacing: 1px;
 }
 
 .company h2 {
-    font-size: 25px;
+    font-size: 20px;
     margin: 0 0 8px;
     font-weight: 800;
-    white-space: nowrap;
 }
 
 .company .tagline {
-    font-size: 17px;
+    font-size: 13px;
     font-style: italic;
-    margin: 0 0 17px;
+    margin: 0 0 13px;
 }
 
-.company .contact-line {
-    font-size: 12px;
-    line-height: 1.6;
-    white-space: nowrap;
+.contact-line {
+    font-size: 11px;
+    line-height: 1.7;
+    font-weight: 500;
 }
 
-/* DOCUMENT TITLE */
+/* TITLE */
 
 .document-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 27px 0 38px;
+    margin: 25px 0 30px;
 }
 
 .document-title h2 {
-    font-size: 53px;
+    font-size: 43px;
     color: var(--green);
     margin: 0;
     font-weight: 900;
-    letter-spacing: 1px;
 }
 
 .document-info {
-    width: 300px;
-    font-size: 17px;
+    width: 260px;
+    font-size: 13px;
 }
 
 .info-row {
     display: grid;
-    grid-template-columns: 115px 1fr;
+    grid-template-columns: 100px 1fr;
     align-items: center;
     gap: 8px;
     margin-bottom: 6px;
@@ -198,12 +195,12 @@ body {
 
 .info-row input {
     width: 100%;
-    padding: 6px 9px;
+    padding: 5px 8px;
     border: 1px solid #e4e4e4;
     background: #f5f5f5;
-    border-radius: 9px;
+    border-radius: 8px;
     text-align: center;
-    font-size: 15px;
+    font-size: 12px;
     font-family: inherit;
 }
 
@@ -215,22 +212,22 @@ body {
 
 .section-heading {
     display: inline-block;
-    padding: 7px 13px;
+    padding: 7px 12px;
     background: var(--green);
     color: white;
-    font-size: 17px;
+    font-size: 13px;
     font-weight: 800;
-    border-radius: 8px;
+    border-radius: 7px;
     margin-bottom: 10px;
 }
 
-/* CUSTOMER INFORMATION */
+/* CUSTOMER DETAILS */
 
 .customer {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 35px;
-    margin-bottom: 35px;
+    margin-bottom: 28px;
 }
 
 .customer-column {
@@ -247,7 +244,7 @@ body {
     border: none;
     outline: none;
     background: transparent;
-    font-size: 16px;
+    font-size: 13px;
     font-family: inherit;
     padding: 5px 0;
     margin-bottom: 3px;
@@ -257,7 +254,7 @@ body {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 16px;
+    font-size: 13px;
     padding: 5px 0;
 }
 
@@ -267,38 +264,23 @@ body {
     margin: 0;
 }
 
-/* SERVICES */
+/* SERVICES TABLE */
 
 .services-section {
-    margin-bottom: 18px;
-}
-
-.services-section > .section-heading {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    background: rgba(255,255,255,.7);
 }
 
-col.description {
-    width: 49%;
-}
-
-col.quantity {
-    width: 13%;
-}
-
-col.rate {
-    width: 17%;
-}
-
-col.amount {
-    width: 21%;
-}
+col.description { width: 49%; }
+col.quantity { width: 13%; }
+col.rate { width: 17%; }
+col.amount { width: 21%; }
+col.action { width: 0; }
 
 thead {
     display: table-header-group;
@@ -307,9 +289,9 @@ thead {
 th {
     background: var(--green);
     color: white;
-    font-size: 15px;
+    font-size: 12px;
     font-weight: bold;
-    padding: 13px 10px;
+    padding: 11px 8px;
     border: 1px solid white;
     text-align: center;
 }
@@ -319,10 +301,10 @@ th:first-child {
 }
 
 td {
-    padding: 12px 10px;
-    border: 1px solid #aaa;
-    font-size: 16px;
-    background: rgba(255,255,255,.65);
+    padding: 10px 8px;
+    border: 1px solid #ccc;
+    font-size: 12px;
+    background: rgba(255,255,255,.75);
 }
 
 td input {
@@ -330,7 +312,7 @@ td input {
     border: none;
     outline: none;
     background: transparent;
-    font-size: 15px;
+    font-size: 12px;
     font-family: inherit;
     color: #111;
 }
@@ -342,7 +324,6 @@ td:not(:first-child) {
 td.amount {
     text-align: right;
     white-space: nowrap;
-    font-weight: 500;
 }
 
 .add-btn,
@@ -366,11 +347,11 @@ td.amount {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    margin-top: 20px;
+    margin-top: 18px;
 }
 
 .summary {
-    width: 405px;
+    width: 360px;
     max-width: 100%;
 }
 
@@ -381,9 +362,9 @@ td.amount {
     padding: 9px 12px;
     margin-bottom: 4px;
     border: 1px solid #e4e4e4;
-    border-radius: 11px;
-    background: rgba(255,255,255,.75);
-    font-size: 17px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.8);
+    font-size: 14px;
 }
 
 .summary-row input {
@@ -391,7 +372,7 @@ td.amount {
     text-align: right;
     border: none;
     background: transparent;
-    font-size: 16px;
+    font-size: 13px;
     outline: none;
 }
 
@@ -401,11 +382,12 @@ td.amount {
     align-items: center;
     background: var(--green);
     color: white;
-    padding: 16px 14px;
-    margin-top: 8px;
-    border-radius: 11px;
-    font-size: 21px;
+    padding: 14px;
+    margin-top: 7px;
+    border-radius: 9px;
+    font-size: 18px;
     font-weight: 900;
+    gap: 10px;
 }
 
 .grand-total span:last-child {
@@ -416,19 +398,19 @@ td.amount {
 
 .amount-words {
     width: 100%;
-    margin-top: 27px;
+    margin-top: 22px;
     margin-bottom: 18px;
-    padding: 7px 0 15px;
-    border-bottom: 3px solid var(--green);
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.5;
+    padding: 7px 0 12px;
+    border-bottom: 2px solid #777;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .amount-words strong {
     color: var(--green);
     font-weight: 900;
-    margin-right: 7px;
+    margin-right: 5px;
 }
 
 #amountWords {
@@ -439,16 +421,12 @@ td.amount {
 /* PAYMENT INFORMATION */
 
 .notes {
-    margin-top: 27px;
-}
-
-.notes .section-heading {
-    margin-bottom: 7px;
+    margin-top: 24px;
 }
 
 .payment-details {
     padding-left: 9px;
-    font-size: 16px;
+    font-size: 13px;
     line-height: 1.9;
 }
 
@@ -458,54 +436,81 @@ td.amount {
     border: none;
     background: transparent;
     outline: none;
-    font-size: 16px;
+    font-size: 13px;
     font-family: inherit;
 }
 
 /* TERMS */
 
 .terms-section {
-    margin-top: 28px;
-}
-
-.terms-section .section-heading {
-    margin-bottom: 0;
+    margin-top: 25px;
 }
 
 .terms-box {
     background: rgba(232,245,235,.9);
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-top: 4px;
+    border-radius: 9px;
+    padding: 12px 15px;
+    margin-top: 5px;
 }
 
 .terms-box textarea {
     width: 100%;
-    min-height: 32px;
+    min-height: 35px;
     border: none;
     outline: none;
     resize: none;
     background: transparent;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 13px;
     line-height: 1.5;
     color: #171717;
+}
+
+/* RECEIPT APPRECIATION */
+
+.appreciation {
+    display: none;
+    margin-top: 32px;
+    padding: 24px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #eaf5ed, #f7fbf7);
+    border-left: 5px solid var(--green);
+    border-radius: 10px;
+}
+
+.appreciation h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.appreciation p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+.appreciation .thank-you {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--dark-green);
+    margin-top: 15px;
 }
 
 /* FOOTER */
 
 .footer {
-    margin-top: 43px;
-    padding: 15px 5px 5px;
-    border-top: 6px solid var(--green);
+    margin-top: 35px;
+    padding: 13px 5px 5px;
+    border-top: 5px solid var(--green);
     text-align: center;
-    font-size: 16px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
 .footer strong {
     color: var(--green);
-    font-size: 21px;
+    font-size: 16px;
     font-weight: 900;
 }
 
@@ -514,22 +519,41 @@ td.amount {
     font-style: italic;
 }
 
+/* PREVIEW MODE */
+
+.document.preview-mode input,
+.document.preview-mode textarea {
+    pointer-events: none;
+    color: #171717;
+}
+
+.document.preview-mode .customer-fields input,
+.document.preview-mode .payment-details input,
+.document.preview-mode .contact-person input {
+    border-bottom: 1px solid transparent;
+}
+
+.document.preview-mode .add-btn,
+.document.preview-mode .remove-btn {
+    display: none !important;
+}
+
+.document.preview-mode .info-row input {
+    background: transparent;
+    border-color: transparent;
+}
+
 /* RESPONSIVE */
 
-@media(max-width: 700px) {
-
-    body {
-        padding: 5px;
-    }
+@media(max-width:700px) {
+    body { padding: 5px; }
 
     .document {
         padding: 15px 12px;
         min-height: auto;
     }
 
-    .header {
-        gap: 8px;
-    }
+    .header { gap: 8px; }
 
     .logo {
         width: 95px;
@@ -537,114 +561,59 @@ td.amount {
         flex-basis: 95px;
     }
 
-    .company h1 {
-        font-size: 27px;
-    }
+    .company h1 { font-size: 27px; }
+    .company h2 { font-size: 11px; }
+    .company .tagline { font-size: 9px; }
 
-    .company h2 {
-        font-size: 11px;
-        white-space: normal;
-    }
-
-    .company .tagline {
+    .contact-line {
         font-size: 9px;
-        margin-bottom: 7px;
-    }
-
-    .company .contact-line {
-        font-size: 8px;
         white-space: normal;
     }
 
-    .document-title {
-        margin: 18px 0 22px;
-    }
-
-    .document-title h2 {
-        font-size: 30px;
-    }
-
-    .document-info {
-        width: 175px;
-        font-size: 10px;
-    }
+    .document-title { margin: 18px 0 22px; }
+    .document-title h2 { font-size: 30px; }
+    .document-info { width: 175px; font-size: 10px; }
 
     .info-row {
         grid-template-columns: 70px 1fr;
         gap: 3px;
     }
 
-    .info-row input {
-        font-size: 10px;
-    }
+    .info-row input { font-size: 10px; }
 
-    .customer {
-        gap: 12px;
-    }
+    .customer { gap: 12px; }
 
-    .section-heading {
-        font-size: 12px;
-    }
+    .section-heading { font-size: 11px; }
 
     .customer-fields input,
-    .contact-person {
-        font-size: 11px;
-    }
+    .contact-person { font-size: 11px; }
 
-    th, td {
-        font-size: 10px;
-        padding: 7px 4px;
-    }
+    th, td { font-size: 10px; padding: 7px 4px; }
 
-    td input {
-        font-size: 10px;
-    }
+    td input { font-size: 10px; }
 
-    .summary {
-        width: 100%;
-    }
+    .summary { width: 100%; }
 
-    .summary-row {
-        font-size: 12px;
-    }
+    .summary-row { font-size: 12px; }
 
-    .grand-total {
-        font-size: 15px;
-    }
+    .grand-total { font-size: 14px; }
 
-    .amount-words {
-        font-size: 12px;
-    }
-
+    .amount-words,
     .payment-details,
-    .payment-details input {
-        font-size: 12px;
-    }
+    .payment-details input { font-size: 11px; }
 
-    .terms-box textarea {
-        font-size: 12px;
-    }
-
-    .footer strong {
-        font-size: 15px;
-    }
-
-    .footer {
-        font-size: 12px;
-    }
+    .footer strong { font-size: 14px; }
 }
 
 /* PRINT */
 
 @media print {
-
     @page {
         size: A4 portrait;
         margin: 8mm;
     }
 
-    html,
-    body {
+    html, body {
         margin: 0 !important;
         padding: 0 !important;
         width: 100%;
@@ -686,39 +655,26 @@ td.amount {
     }
 
     .logo {
-        width: 165px;
-        height: 115px;
-        flex-basis: 165px;
+        width: 135px;
+        height: 105px;
+        flex-basis: 135px;
     }
 
-    .company h1 {
-        font-size: 39px;
-    }
+    .company h1 { font-size: 37px; }
+    .company h2 { font-size: 16px; }
+    .company .tagline { font-size: 11px; }
 
-    .company h2 {
-        font-size: 17px;
-    }
-
-    .company .tagline {
-        font-size: 12px;
-        margin-bottom: 11px;
-    }
-
-    .company .contact-line {
-        font-size: 8px;
+    .contact-line {
+        font-size: 10px;
+        line-height: 1.5;
         white-space: nowrap;
     }
 
-    .document-title {
-        margin: 17px 0 23px;
-    }
-
-    .document-title h2 {
-        font-size: 39px;
-    }
+    .document-title { margin: 17px 0 23px; }
+    .document-title h2 { font-size: 37px; }
 
     .document-info {
-        font-size: 12px;
+        font-size: 11px;
         width: 235px;
     }
 
@@ -734,11 +690,11 @@ td.amount {
 
     .customer {
         gap: 25px;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
     }
 
     .section-heading {
-        font-size: 12px;
+        font-size: 11px;
         padding: 5px 9px;
         margin-bottom: 7px;
     }
@@ -750,101 +706,109 @@ td.amount {
         margin-bottom: 2px;
     }
 
-    .services-section {
-        margin-bottom: 12px;
-    }
+    .services-section { margin-bottom: 12px; }
 
     th {
-        font-size: 11px;
+        font-size: 10px;
         padding: 9px 7px;
     }
 
     td {
-        font-size: 11px;
+        font-size: 10px;
         padding: 8px 7px;
     }
 
-    td input {
-        font-size: 11px;
-        padding: 2px;
-    }
+    td input { font-size: 10px; }
 
-    .totals-section {
-        margin-top: 12px;
-    }
+    .totals-section { margin-top: 12px; }
 
-    .summary {
-        width: 330px;
-    }
+    .summary { width: 330px; }
 
     .summary-row {
-        font-size: 12px;
+        font-size: 11px;
         padding: 7px 9px;
         margin-bottom: 3px;
     }
 
-    .summary-row input {
-        font-size: 12px;
-    }
+    .summary-row input { font-size: 11px; }
 
     .grand-total {
-        font-size: 16px;
-        padding: 12px;
-        margin-top: 6px;
+        font-size: 15px;
+        padding: 11px;
     }
 
     .amount-words {
-        font-size: 12px;
-        margin-top: 18px;
+        text-align: left !important;
+        font-size: 11px;
+        margin-top: 16px;
         margin-bottom: 12px;
-        padding-bottom: 10px;
-        border-bottom: 3px solid var(--green);
+        padding-bottom: 9px;
     }
 
-    .notes {
-        margin-top: 19px;
-    }
+    .notes { margin-top: 17px; }
 
     .payment-details {
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.8;
     }
 
-    .payment-details input {
-        font-size: 12px;
-    }
+    .payment-details input { font-size: 11px; }
 
-    .terms-section {
-        margin-top: 19px;
-    }
+    .terms-section { margin-top: 18px; }
 
-    .terms-box {
-        padding: 9px 13px;
-        border-radius: 9px;
-    }
+    .terms-box { padding: 9px 12px; }
 
     .terms-box textarea {
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.4;
         min-height: 25px;
-        padding: 0;
     }
+
+    .appreciation {
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+    .appreciation h3 { font-size: 20px; }
+
+    .appreciation p { font-size: 12px; }
 
     .footer {
-        margin-top: 28px;
+        margin-top: 27px;
         padding-top: 10px;
+        font-size: 11px;
         border-top: 5px solid var(--green);
-        font-size: 12px;
-        line-height: 1.5;
     }
 
-    .footer strong {
-        font-size: 15px;
+    .footer strong { font-size: 14px; }
+
+    /* Hide native calendar controls */
+
+    input[type="date"] {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        background: transparent !important;
+        border: none !important;
+        color: #171717 !important;
+        font-family: inherit;
+        font-size: 11px;
     }
 
-    /* Keep the main document sections together
-       where space allows, but allow genuine
-       multi-page service tables. */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="date"]::-webkit-inner-spin-button {
+        display: none !important;
+        -webkit-appearance: none !important;
+        opacity: 0 !important;
+        width: 0 !important;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+        text-align: center;
+    }
+
+    input, textarea {
+        box-shadow: none !important;
+    }
 
     .header,
     .document-title,
@@ -853,6 +817,7 @@ td.amount {
     .amount-words,
     .notes,
     .terms-section,
+    .appreciation,
     .footer {
         break-inside: avoid;
         page-break-inside: avoid;
@@ -871,18 +836,6 @@ td.amount {
         break-inside: avoid;
         page-break-inside: avoid;
     }
-
-    .footer {
-        break-before: avoid-page;
-        page-break-before: avoid;
-    }
-
-    input,
-    textarea {
-        -webkit-appearance: none;
-        appearance: none;
-        box-shadow: none !important;
-    }
 }
 </style>
 </head>
@@ -899,6 +852,11 @@ td.amount {
         <option value="quotation">Quotation</option>
     </select>
 
+    <button id="previewButton" class="preview-btn"
+            onclick="togglePreview()">
+        Preview Document
+    </button>
+
     <button onclick="window.print()">
         Download / Print PDF
     </button>
@@ -909,8 +867,7 @@ td.amount {
 
 </div>
 
-
-<div class="document">
+<div class="document" id="document">
 
     <!-- LETTERHEAD -->
 
@@ -944,7 +901,6 @@ td.amount {
 
     </header>
 
-
     <!-- DOCUMENT HEADING -->
 
     <section class="document-title">
@@ -972,8 +928,7 @@ td.amount {
 
     </section>
 
-
-    <!-- CUSTOMER AND SERVICE DETAILS -->
+    <!-- CUSTOMER DETAILS -->
 
     <section class="customer">
 
@@ -984,11 +939,8 @@ td.amount {
             <div class="customer-fields">
 
                 <input placeholder="Customer / Company Name">
-
                 <input placeholder="Customer Address">
-
                 <input placeholder="Phone Number">
-
                 <input placeholder="Email Address">
 
             </div>
@@ -1002,9 +954,7 @@ td.amount {
             <div class="customer-fields">
 
                 <input placeholder="Service Location">
-
                 <input type="date" title="Service Date">
-
                 <input placeholder="Service Type">
 
                 <div class="contact-person">
@@ -1017,7 +967,6 @@ td.amount {
         </div>
 
     </section>
-
 
     <!-- SERVICE DESCRIPTION -->
 
@@ -1034,7 +983,7 @@ td.amount {
                 <col class="quantity">
                 <col class="rate">
                 <col class="amount">
-                <col style="width:0">
+                <col class="action">
             </colgroup>
 
             <thead>
@@ -1051,8 +1000,7 @@ td.amount {
 
                 <tr>
                     <td>
-                        <input value="General Fumigation & Purchase of Chemicals"
-                               placeholder="Service description">
+                        <input value="General Fumigation & Purchase of Chemicals">
                     </td>
 
                     <td>
@@ -1085,7 +1033,6 @@ td.amount {
 
     </section>
 
-
     <!-- TOTALS -->
 
     <section class="totals-section">
@@ -1113,7 +1060,6 @@ td.amount {
 
     </section>
 
-
     <!-- AMOUNT IN WORDS -->
 
     <div class="amount-words">
@@ -1126,12 +1072,11 @@ td.amount {
 
     </div>
 
-
     <!-- PAYMENT INFORMATION -->
 
-    <section class="notes">
+    <section class="notes" id="paymentSection">
 
-        <div class="section-heading" id="paymentHeading">
+        <div class="section-heading">
             PAYMENT INFORMATION
         </div>
 
@@ -1156,10 +1101,9 @@ td.amount {
 
     </section>
 
-
     <!-- TERMS AND CONDITIONS -->
 
-    <section class="terms-section">
+    <section class="terms-section" id="termsSection">
 
         <div class="section-heading">
             TERMS & CONDITIONS
@@ -1173,6 +1117,28 @@ td.amount {
 
     </section>
 
+    <!-- RECEIPT APPRECIATION -->
+
+    <section class="appreciation" id="appreciation">
+
+        <h3>THANK YOU FOR YOUR PATRONAGE!</h3>
+
+        <p>
+            We sincerely appreciate your trust in FECO Fumigation
+            & Cleaning Services.
+        </p>
+
+        <p>
+            Thank you for giving us the opportunity to serve you.
+            Your satisfaction and a clean, healthy environment
+            remain our priority.
+        </p>
+
+        <p class="thank-you">
+            We look forward to serving you again.
+        </p>
+
+    </section>
 
     <!-- FOOTER -->
 
@@ -1192,13 +1158,11 @@ td.amount {
 
 </div>
 
-
 <script>
 
 // DATE
 
 function localDate() {
-
     const date = new Date();
 
     const year = date.getFullYear();
@@ -1209,6 +1173,59 @@ function localDate() {
 }
 
 document.getElementById("documentDate").value = localDate();
+
+
+// DATE FORMATTING FOR PRINT
+
+function formatDate(value) {
+    if (!value) return "";
+
+    const parts = value.split("-");
+
+    if (parts.length !== 3) return value;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+let originalDateTypes = [];
+
+window.addEventListener("beforeprint", () => {
+
+    originalDateTypes = [];
+
+    document.querySelectorAll(
+        '.document input[type="date"]'
+    ).forEach(input => {
+
+        originalDateTypes.push({
+            input: input,
+            value: input.value,
+            type: input.type
+        });
+
+        const formatted = formatDate(input.value);
+
+        input.type = "text";
+        input.value = formatted;
+        input.setAttribute("readonly", "readonly");
+
+    });
+
+});
+
+window.addEventListener("afterprint", () => {
+
+    originalDateTypes.forEach(item => {
+
+        item.input.type = item.type;
+        item.input.value = item.value;
+        item.input.removeAttribute("readonly");
+
+    });
+
+    originalDateTypes = [];
+
+});
 
 
 // NUMBER TO WORDS
@@ -1421,8 +1438,14 @@ function changeDocumentType() {
     const heading = document.getElementById("documentHeading");
     const numberLabel = document.getElementById("numberLabel");
     const totalLabel = document.getElementById("totalLabel");
+
     const dueDateRow = document.getElementById("dueDateRow");
-    const paymentHeading = document.getElementById("paymentHeading");
+
+    const paymentSection = document.getElementById("paymentSection");
+    const termsSection = document.getElementById("termsSection");
+
+    const appreciation = document.getElementById("appreciation");
+
     const terms = document.getElementById("terms");
 
     if (type === "invoice") {
@@ -1430,8 +1453,14 @@ function changeDocumentType() {
         heading.textContent = "INVOICE";
         numberLabel.textContent = "Invoice No:";
         totalLabel.textContent = "GRAND TOTAL:";
+
         dueDateRow.classList.remove("hidden");
-        paymentHeading.textContent = "PAYMENT INFORMATION";
+
+        paymentSection.classList.remove("hidden");
+        termsSection.classList.remove("hidden");
+        appreciation.style.display = "none";
+
+        document.getElementById("paymentHeading");
 
         terms.value =
             "Payment is expected as agreed. Thank you for choosing FECO Fumigation & Cleaning Services.";
@@ -1441,54 +1470,32 @@ function changeDocumentType() {
         heading.textContent = "RECEIPT";
         numberLabel.textContent = "Receipt No:";
         totalLabel.textContent = "AMOUNT RECEIVED:";
-        dueDateRow.classList.add("hidden");
-        paymentHeading.textContent = "PAYMENT INFORMATION";
 
-        terms.value =
-            "We acknowledge receipt of the payment stated above. Thank you for choosing FECO Fumigation & Cleaning Services.";
+        dueDateRow.classList.add("hidden");
+
+        paymentSection.classList.add("hidden");
+        termsSection.classList.add("hidden");
+
+        appreciation.style.display = "block";
 
     } else {
 
         heading.textContent = "QUOTATION";
         numberLabel.textContent = "Quotation No:";
         totalLabel.textContent = "QUOTATION TOTAL:";
+
         dueDateRow.classList.add("hidden");
-        paymentHeading.textContent = "PAYMENT INFORMATION";
+
+        paymentSection.classList.remove("hidden");
+        termsSection.classList.remove("hidden");
+        appreciation.style.display = "none";
 
         terms.value =
             "This quotation is subject to confirmation. Prices and service arrangements should be agreed before work commences. Thank you for considering FECO Fumigation & Cleaning Services.";
 
     }
 
-}
-
-
-// NEW DOCUMENT
-
-function newDocument() {
-
-    if (!confirm("Start a new document? Current entries will be cleared.")) {
-        return;
-    }
-
-    document.querySelectorAll(".customer-fields input").forEach(input => {
-        input.value = "";
-    });
-
-    document.getElementById("items").innerHTML = "";
-
-    document.getElementById("discount").value = "0";
-    document.getElementById("documentNumber").value = "";
-    document.getElementById("documentDate").value = localDate();
-    document.getElementById("dueDate").value = "";
-
-    document.getElementById("documentType").value = "invoice";
-
-    changeDocumentType();
-
     updateDueDateVisibility();
-
-    addRow();
 
 }
 
@@ -1514,10 +1521,71 @@ document.getElementById("dueDate").addEventListener(
 );
 
 
+// PREVIEW TOGGLE
+
+let previewMode = false;
+
+function togglePreview() {
+
+    previewMode = !previewMode;
+
+    const documentElement = document.getElementById("document");
+    const button = document.getElementById("previewButton");
+
+    documentElement.classList.toggle("preview-mode", previewMode);
+
+    if (previewMode) {
+
+        button.textContent = "Exit Preview";
+        button.classList.add("preview-active");
+
+    } else {
+
+        button.textContent = "Preview Document";
+        button.classList.remove("preview-active");
+
+    }
+
+}
+
+
+// NEW DOCUMENT
+
+function newDocument() {
+
+    if (!confirm(
+        "Start a new document? Current entries will be cleared."
+    )) {
+        return;
+    }
+
+    document.querySelectorAll(".customer-fields input").forEach(input => {
+        input.value = "";
+    });
+
+    document.getElementById("items").innerHTML = "";
+
+    document.getElementById("discount").value = "0";
+    document.getElementById("documentNumber").value = "";
+    document.getElementById("documentDate").value = localDate();
+    document.getElementById("dueDate").value = "";
+
+    document.getElementById("documentType").value = "invoice";
+
+    changeDocumentType();
+
+    addRow();
+
+    if (previewMode) {
+        togglePreview();
+    }
+
+}
+
+
 // INITIALISE
 
 changeDocumentType();
-updateDueDateVisibility();
 calculate();
 
 </script>
